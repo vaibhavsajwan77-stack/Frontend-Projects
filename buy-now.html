@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>THRIFT IT - Buy Now</title>
+
+<style>
+body{
+    background: radial-gradient(circle at top, #1a1a1a, #0a0a0a, #000);
+    font-family: 'Poppins', sans-serif;
+    color:#fff;
+    overflow-x:hidden;
+}
+
+/* layered tattoo + graffiti feel */
+body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    background:
+        url("https://www.transparenttextures.com/patterns/asfalt-dark.png"),
+        url("https://www.transparenttextures.com/patterns/skulls.png"),
+        url("https://www.transparenttextures.com/patterns/dark-mosaic.png");
+    opacity:0.18;
+    z-index:-1;
+    mix-blend-mode: overlay;
+}
+
+/* HEADER */
+header{
+    background: linear-gradient(90deg,#000,#111,#000);
+    color:#f4c430;
+    text-align:center;
+    padding:25px;
+    font-size:28px;
+    font-family: 'Bebas Neue', cursive;
+    letter-spacing:4px;
+    border-bottom:2px solid #f4c430;
+    text-shadow:0 0 10px rgba(244,196,48,0.3);
+}
+
+/* MAIN CONTAINER */
+.container{
+    max-width:1100px;
+    margin:40px auto;
+    display:flex;
+    gap:25px;
+    padding:0 15px;
+}
+
+/* BOX STYLE (NO WHITE FLIPKART LOOK) */
+.box{
+    background: rgba(15,15,15,0.75);
+    padding:25px;
+    border-radius:16px;
+    border:1px solid rgba(244,196,48,0.25);
+    box-shadow:
+        0 0 25px rgba(0,0,0,0.8),
+        inset 0 0 15px rgba(244,196,48,0.05);
+    backdrop-filter: blur(10px);
+}
+/* LEFT FORM */
+.box:first-child{
+    flex:2;
+}
+
+/* RIGHT SUMMARY */
+.box:last-child{
+    flex:1;
+    position:sticky;
+    top:20px;
+    height:fit-content;
+}
+
+/* TITLE */
+.box h2{
+    font-size:18px;
+    margin-bottom:15px;
+    color:#f4c430;
+    letter-spacing:1px;
+}
+
+/* INPUTS */
+input, textarea, select{
+    background:rgba(0,0,0,0.6);
+    border:1px solid rgba(244,196,48,0.25);
+    color:#fff;
+    font-size:14px;
+    letter-spacing:1px;
+}
+
+input::placeholder, textarea::placeholder{
+    color:rgba(255,255,255,0.4);
+}
+
+input:focus, textarea:focus, select:focus{
+    border-color:#f4c430;
+    box-shadow:0 0 10px rgba(244,196,48,0.2);
+}
+
+/* BUTTON */
+button{
+    width:100%;
+    padding:14px;
+    background:linear-gradient(45deg,#f4c430,#ff6a00);
+    color:#000;
+    border:none;
+    border-radius:10px;
+    font-size:16px;
+    font-weight:700;
+    cursor:pointer;
+    letter-spacing:1px;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.02);
+    box-shadow:0 0 20px rgba(244,196,48,0.4);
+}
+
+/* PRODUCT CARD */
+.product-item{
+    display:flex;
+    gap:14px;
+    padding:14px;
+    border-radius:12px;
+    margin-bottom:12px;
+    background:linear-gradient(145deg, rgba(0,0,0,0.6), rgba(30,30,30,0.3));
+    border:1px solid rgba(244,196,48,0.15);
+    transition:0.3s;
+}
+
+.product-item:hover{
+    transform:scale(1.02);
+    border-color:#f4c430;
+}
+.product-item img{
+    width:80px;
+    height:90px;
+    object-fit:cover;
+    border-radius:8px;
+    border:1px solid rgba(244,196,48,0.2);
+}
+
+/* PRICE */
+.price{
+    color:#f4c430;
+    font-weight:700;
+}
+
+/* TOTAL */
+.total{
+    font-size:22px;
+    font-weight:800;
+    margin-top:10px;
+    color:#f4c430;
+    font-family:'Bebas Neue', cursive;
+    letter-spacing:2px;
+}
+
+/* MOBILE */
+@media(max-width:768px){
+    .container{
+        flex-direction:column;
+    }
+}
+#products{
+    max-height:320px;
+    overflow-y:auto;
+    padding-right:5px;
+}
+
+/* scrollbar (optional but aesthetic) */
+#products::-webkit-scrollbar{
+    width:4px;
+}
+
+#products::-webkit-scrollbar-thumb{
+    background:#f4c430;
+    border-radius:10px;
+}
+</style>
+</head>
+<body>
+
+<header>
+    <h1>THRIFT IT Checkout</h1>
+</header>
+
+<div class="container">
+
+    <div class="box">
+
+        <h2>Shipping Details</h2>
+
+        <input type="text" placeholder="Full Name" required>
+
+        <input type="tel" placeholder="Phone Number" required>
+
+        <input type="email" placeholder="Email Address">
+
+        <textarea rows="4"
+        placeholder="Delivery Address"></textarea>
+
+        <select>
+            <option>Cash On Delivery</option>
+            <option>UPI</option>
+            <option>Credit/Debit Card</option>
+        </select>
+
+        <button onclick="placeOrder()">
+            Place Order
+        </button>
+
+    </div>
+    <div class="box" style="border-left:2px solid #f4c430;">
+    <h2>Order Summary</h2>
+
+    <div id="products"></div>
+
+    <hr style="margin:20px 0;">
+
+    <h3 style="margin-top:10px; font-size:18px; color:#f4c430;">
+    Grand Total: ₹<span id="total">0</span>
+</h3>
+
+</div>
+
+</div>
+<script>
+let products =
+JSON.parse(localStorage.getItem("checkoutItems")) || [];
+
+const productsContainer =
+document.getElementById("products");
+
+let total = 0; // ✅ FIXED
+
+if(products.length === 0){
+    productsContainer.innerHTML = `
+    <p style="opacity:0.6;">No items in your cart</p>
+    `;
+}
+
+products.forEach(product => {
+
+    let price = parseInt(product.price.replace(/[^\d]/g,''));
+    total += price;
+
+    productsContainer.innerHTML += `
+    <div class="product-item">
+        <img src="${product.image}" alt="${product.name}">
+        <div>
+            <h3 style="font-size:15px; margin-bottom:5px;">
+                ${product.name}
+            </h3>
+            <p class="price">${product.price}</p>
+        </div>
+    </div>
+    `;
+});
+
+document.getElementById("total").innerText = total;
+
+function placeOrder(){
+
+    if(products.length === 0){
+        alert("No products selected!");
+        return;
+    }
+
+    alert("Order placed successfully! 🎉");
+
+    localStorage.removeItem("checkoutItems");
+    localStorage.removeItem("cart");
+
+    window.location.href = "order-success.html";
+}
+</script>
+
+
+</body>
+</html>

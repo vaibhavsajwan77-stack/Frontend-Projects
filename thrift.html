@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thrift IT | Thrift Clothing Store</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *
+    {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: #f7f7f7;
+      color: #333;
+    }
+
+    header {
+      background: #111;
+      color: #fff;
+      padding: 20px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    header h1 {
+      font-size: 24px;
+      letter-spacing: 1px;
+    }
+
+    nav a {
+      color: #fff;
+      margin-left: 20px;
+      text-decoration: none;
+      font-size: 15px;
+     
+    }
+
+    nav a:hover {
+      color: #f4c430;
+    }
+
+    .hero {
+      background: url('https://crazy-white-ssj2rq4y.edgeone.app/c661c8dd-d0e7-4a0c-8b8d-9d68f27537b7.png') center/cover no-repeat;
+      height: 80vh;
+      display: flex;
+      align-items: center;
+      padding: 0 60px;
+      color: #fff;
+    
+    }
+
+    .hero-content {
+      max-width: 500px;
+      .hero-content{
+    animation: fadeUp 1s ease;
+}
+
+@keyframes fadeUp{
+    from{
+        opacity:0;
+        transform:translateY(50px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+    }
+
+    .hero h2 {
+      font-size: 42px;
+      margin-bottom: 15px;
+    }
+
+    .hero p {
+      font-size: 16px;
+      margin-bottom: 25px;
+    }
+
+    .btn {
+      background: #f4c430;
+      color: #111;
+      padding: 12px 28px;
+      border: none;
+      text-decoration: none;
+      font-weight: 500;
+      border-radius: 4px;
+    }
+
+    .btn:hover {
+      background: #e0b420;
+    }
+
+    .section {
+      padding: 60px 40px;
+    }
+
+    .section h2 {
+      text-align: center;
+      margin-bottom: 40px;
+      font-size: 28px;
+    }
+
+    .products {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+    }
+    .product {
+    transition: 0.3s ease;
+}
+
+.product:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+    .product {
+      background: #fff;
+      border-radius: 6px;
+      overflow: hidden;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+    }
+
+    .product img {
+      width: 100%;
+      height: 300px;
+      object-fit: cover;
+    }
+
+    .product-info {
+      padding: 15px;
+       scroll-behavior:smooth;
+    }
+
+    .product-info h3 {
+      font-size: 18px;
+      margin-bottom: 8px;
+    }
+
+    .product-info p {
+      font-size: 14px;
+      margin-bottom: 10px;
+      color: #666;
+    }
+
+    .price {
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .product-info button {
+      width: 100%;
+      padding: 10px;
+      border: none;
+      background: #111;
+      color: #fff;
+      cursor: pointer;
+      border-radius: 4px;
+       scroll-behavior:smooth;
+        scroll-behavior:smooth;
+    }
+
+    .product-info button:hover {
+      background: #333;
+    }
+
+    .about {
+      background: #fff;
+      text-align: center;
+    }
+
+    .about p {
+      max-width: 700px;
+      margin: auto;
+      color: #555;
+      line-height: 1.7;
+    }
+
+    footer {
+      background: #111;
+      color: #ccc;
+      padding: 30px 40px;
+      text-align: center;
+      font-size: 14px;
+       scroll-behavior:smooth;
+    }
+
+    @media (max-width: 768px) {
+      .hero h2 {
+        font-size: 32px;
+      }
+
+      header {
+        flex-direction: column;
+      }
+
+      nav {
+        margin-top: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>THRIFT IT</h1>
+    <nav>
+      <a href="#">Home</a>
+      <a href="#products">Shop</a>
+      <a href="#about">About</a>
+      <a href="#">Contact</a>
+      <a href="cart.html">
+  Cart (<span id="cart-count">0</span>)
+</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-content">
+      <h2></h2>
+      <p>"Not Fast Fashion. Fast Compliments." and "Wear Rare. Stay Different." will look especially strong on the wall. 🖤</p>
+      <a href="#products" class="btn">Shop Now</a>
+    </div>
+  </section>
+
+  <section class="section" id="products">
+    
+    <!-- Categories Section with Photos -->
+    <section class="section">
+      <h2>Shop by Category</h2>
+      <div class="products">
+        <div class="product">
+          <img src="https://images.unsplash.com/photo-1512436991641-6745cdb1723f" alt="Jackets">
+          <div class="product-info">
+            <h3>Jackets</h3>
+            <p>Vintage & winter wear</p>
+          </div>
+        </div>
+        <div class="product">
+          <img src="https://images.unsplash.com/photo-1503341455253-b2e723bb3dbb" alt="T-Shirts">
+          <div class="product-info">
+            <h3>T-Shirts</h3>
+            <p>Streetwear & casual</p>
+          </div>
+        </div>
+        <div class="product">
+          <img src="https://images.unsplash.com/photo-1541099649105-f69ad21f3246" alt="Dresses">
+          <div class="product-info">
+            <h3>Dresses</h3>
+            <p>Retro & modern</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <h2>Featured Products</h2>
+    <h2>Featured Products</h2>
+    <div class="products">
+      <div class="product">
+        <a href="#jackets" style="text-decoration:none;color:inherit;">
+          <img src="https://images.unsplash.com/photo-1520975916090-3105956dac38" alt="Jacket">
+          <div class="product-info">
+            <h3>Vintage Jackets</h3>
+            <p>Explore all thrift jackets</p>
+            <div class="price">From ₹799</div>
+            <button>View Jackets</button>
+          </div>
+        </a>
+      </div>
+    </div>
+
+      <div class="product">
+        <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab" alt="Shirt">
+        <div class="product-info">
+          <h3>Oversized Graphic Tee</h3>
+          <p>Soft cotton, streetwear vibe</p>
+          <div class="price">₹499</div>
+          <button class="add-cart">Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="product">
+        <img src="https://images.unsplash.com/photo-1542060748-10c28b62716f" alt="Dress">
+        <div class="product-info">
+          <h3>Retro Floral Dress</h3>
+          <p>Perfect for casual outings</p>
+          <div class="price">₹799</div>
+           <button class="add-cart">Add to Cart</button>
+
+<button class="buy-now">
+    Buy Now
+</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Jacket Product Interface -->
+  <section class="section" id="jacket-product">
+    <h2>Product Details</h2>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start;max-width:1000px;margin:auto;">
+      <!-- Images -->
+      <div>
+        <img src="https://m.media-amazon.com/images/I/51g+JumJl9L.jpg" alt="Vintage Denim Jacket" style="width:100%;border-radius:8px;box-shadow:0 4px 12px rgba(0,0,0,0.1)">
+        <div style="display:flex;gap:10px;margin-top:10px;">
+          <img src="https://m.media-amazon.com/images/I/91Io0gGXbPL._SY500_.jpg" style="width:30%;border-radius:6px" alt="Jacket neck-side view">
+          <img src="https://m.media-amazon.com/images/I/81LBUPG0OTL._SY500_.jpg" style="width:30%;border-radius:6px" alt="Jacket back view">
+          <img src="https://m.media-amazon.com/images/I/81Qoyu5+bsL._SY500_.jpg" style="width:30%;border-radius:6px" alt="Jacket close-up">
+        </div>
+      </div>
+
+      <!-- Info -->
+      <div>
+        <h3 style="font-size:26px;margin-bottom:10px;">Vintage Denim Jacket</h3>
+        <p style="color:#777;margin-bottom:15px;">Thrift | Unisex | Lightly Used</p>
+        <div style="font-size:24px;font-weight:600;margin-bottom:15px;">₹999</div>
+
+        <p style="line-height:1.7;color:#555;margin-bottom:20px;">
+          Premium-quality vintage denim jacket sourced from thrift collections. Durable fabric, timeless design, and perfect for casual & streetwear outfits.
+        </p>
+
+        <label>Size:</label>
+        <select style="display:block;margin:8px 0 20px 0;padding:10px;width:120px;">
+          <option>S</option>
+          <option>M</option>
+          <option>L</option>
+          <option>XL</option>
+        </select>
+
+        <button style="padding:14px 30px;background:#111;color:#fff;border:none;border-radius:6px;cursor:pointer;font-size:15px;">Add to Cart</button>
+        <button style="padding:14px 30px;background:#f4c430;color:#111;border:none;border-radius:6px;margin-left:10px;font-size:15px;">Buy Now</button>
+
+        <ul style="margin-top:25px;color:#555;line-height:1.8;">
+          <li>✔ 100% Authentic Thrift</li>
+          <li>✔ Eco-friendly fashion</li>
+          <li>✔ Easy returns</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- All Jackets Section -->
+  <section class="section" id="jackets">
+    <section class="section">
+
+  <h2>All Jackets Collection</h2>
+
+  <div class="products">
+
+    <!-- Jacket 1 -->
+    <div class="product">
+      <img src="https://images.pexels.com/photos/16390585/pexels-photo-16390585/free-photo-of-jean-jackets-on-hangers.jpeg?w=1260&h=750&dpr=2" alt="Vintage Denim Jacket">
+      <div class="product-info">
+        <h3>Vintage Denim Jacket</h3>
+        <p>Classic blue denim thrift jacket.</p>
+        <div class="price">₹999</div>
+        <button class="add-cart">Add to Cart</button>
+
+<button class="buy-now">
+    Buy Now
+</button>
+      </div>
+    </div>
+
+    <!-- Jacket 2 -->
+    <div class="product">
+      <img src="https://cdn.pixabay.com/photo/2016/11/29/01/34/man-1866572_1280.jpg" alt="Leather Jacket">
+      <div class="product-info">
+        <h3>Leather Jacket</h3>
+        <p>Premium black leather style.</p>
+        <div class="price">₹1499</div>
+        <button class="add-cart">Add to Cart</button>
+
+<button class="buy-now">
+    Buy Now
+</button>
+      </div>
+    </div>
+
+    <!-- Jacket 3 -->
+    <div class="product">
+      <img src="https://images.pexels.com/photos/30750963/pexels-photo-30750963/free-photo-of-man-in-stylish-winter-jacket-outdoors.jpeg?w=1260&h=750&dpr=2" alt="Winter Jacket">
+      <div class="product-info">
+        <h3>Winter Jacket</h3>
+        <p>Warm and comfortable winter wear.</p>
+        <div class="price">₹1199</div>
+         <button class="add-cart">Add to Cart</button>
+
+<button class="buy-now">
+    Buy Now
+</button>
+      </div>
+    </div>
+
+    <!-- Jacket 4 -->
+    <div class="product">
+      <img src="https://img105.savana.com/v1/goods-pic/7b91c7762f1f41e18f57867b1bfb33cb_w540.webp"alt="Oversized Jacket">
+      <div class="product-info">
+        <h3>Oversized Jacket</h3>
+        <p>Modern streetwear oversized fit.</p>
+        <div class="price">₹1299</div>
+         <button class="add-cart">Add to Cart</button>
+
+<button class="buy-now">
+    Buy Now
+</button>
+      </div>
+    </div>
+
+    <!-- Jacket 5 -->
+    <div class="product">
+      <img src="https://streetbred.in/cdn/shop/files/womens-oversized-dark-grey-suede-jacket-model-off-duty-india.jpg?v=1775422559&width=1600" alt="Bomber Jacket">
+      <div class="product-info">
+        <h3>Bomber Jacket</h3>
+        <p>Stylish bomber jacket for everyday use.</p>
+        <div class="price">₹1399</div>
+       <button class="add-cart">Add to Cart</button>
+
+<button class="buy-now">
+    Buy Now
+</button>
+      </div>
+    </div>
+
+    <!-- Jacket 6 -->
+    <div class="product">
+      <img src="https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcRY1VHaRZoRxl4S0cnrHMIaH9yuXIeJDrcO3R60EVd0V-BtIkrrV2IWOwD5uLAW1mpHs3IVnXbhI40qjGzQzMmKyiYHywgCvGz9zv5_Yls3Si6H7zWYxMcb" alt="Varsity Jacket">
+      <div class="product-info">
+        <h3>Varsity Jacket</h3>
+        <p>Classic college-style varsity jacket.</p>
+        <div class="price">₹1599</div>
+         <button class="add-cart">Add to Cart</button>
+
+<button class="buy-now">
+    Buy Now
+</button>
+      </div>
+    </div>
+
+  </div>
+
+</section>
+  </section>
+
+  <section class="section about" id="about">
+    <h2>About Us</h2>
+    <p>
+THRIFT IT Not your average thrift store. Wear It is where vintage finds, streetwear vibes, and one-of-a-kind pieces come together. Sustainable, affordable, and always serving looks.
+
+    </p>
+  </section>
+
+  <footer>
+    <p>© 2026 THRIFT IT Thrift Store |  Fashionable and creative</p>
+  </footer>
+  <script>
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+document.querySelectorAll(".add-cart").forEach(button => {
+
+    button.addEventListener("click", function() {
+
+        const card = this.closest(".product");
+
+        const productName = card.querySelector("h3").innerText;
+        const productPrice = card.querySelector(".price").innerText;
+        const productImage = card.querySelector("img").src;
+
+        cart.push({
+            name: productName,
+            price: productPrice,
+            image: productImage
+        });
+
+        localStorage.setItem("cart", JSON.stringify(cart));
+
+        document.getElementById("cart-count").innerText = cart.length;
+
+        alert(productName + " added to cart!");
+    });
+
+});
+
+function updateCartCount() {
+    document.getElementById("cart-count").innerText =
+        cart.length;
+}
+document.querySelectorAll(".buy-now")
+.forEach(button=>{
+
+    button.addEventListener("click",function(){
+
+        const card =
+        this.closest(".product");
+
+        const product = {
+            name:
+            card.querySelector("h3").innerText,
+
+            price:
+            card.querySelector(".price").innerText,
+
+            image:
+            card.querySelector("img").src
+        };
+
+        localStorage.setItem(
+            "buyNowProduct",
+            JSON.stringify(product)
+        );
+
+        window.location.href =
+        "buy-now.html";
+    });
+
+});
+
+</script>
+
+</script>
+
+</body>
+</html>
